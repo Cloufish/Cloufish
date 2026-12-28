@@ -10,7 +10,7 @@ I'm into DevOps and DevSecOps, and most of what I learn ends up running in my ho
 
 ### 📱 Apps I build for myself
 
-I'm learning German, mostly by listening, so two of these are about getting better Anki flashcards with less work.
+I'm learning German and French, mostly by listening, so two of these are about getting better Anki flashcards with less work.
 
 - **[vocabsieve-mobile](https://github.com/Cloufish/vocabsieve-mobile)**: an Android audiobook player with a live transcript. Tap a word you don't know and send the sentence to Anki. *(Kotlin)*
 - **[wordwise](https://github.com/Cloufish/wordwise)**: an Anki add-on that fills in word frequency, images, noun gender and pronunciation. *(Python)*

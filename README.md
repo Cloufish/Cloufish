@@ -1,44 +1,28 @@
-### Hi there, I'm Bartholomew - aka [Cloufish][website] 👋
+# Hi, I'm Bartholomew, aka Cloufish 👋
 
-[![Website](https://img.shields.io/badge/WEBSITE-UP-blue)](https://cloufish.github.io/)
-[![Blog](https://img.shields.io/badge/BLOG-UP-blue)](https://cloufish.github.io/blog)
+I'm into DevOps and DevSecOps, and most of what I learn ends up running in my homelab: a Kubernetes cluster that I build and manage from Git. I self-host the apps I rely on, and when I can't find a tool that fits, I write my own with Claude Code.
 
+### 🔧 Homelab
 
+- **[k8s-home-ops](https://github.com/Cloufish/k8s-home-ops)**: everything running on my cluster, deployed with Flux. It covers storage, databases, monitoring and SOPS-encrypted secrets.
+- **[infrastructure-repo](https://github.com/Cloufish/infrastructure-repo)**: the layer underneath. Terraform describes the Proxmox VMs, and Ansible turns them into a cluster with three control planes behind HAProxy.
+- **[ansible-k8s-the-hard-way](https://github.com/Cloufish/ansible-k8s-the-hard-way)**: Kubernetes The Hard Way, written as Ansible playbooks.
 
+### 📱 Apps I build for myself
 
-### I'm IT Enthusiast trying to build the ultimate HomeLab
-- 🔧 DevOps and 🛡️DevSecOps Practictioner
-- 🍵 Digital Minimalist
-  - Restricted access to the Internet, while also self-hosting most crucial Web-Apps to me locally
-- 📒 Productivity Freak
+I'm learning German, mostly by listening, so two of these are about getting better Anki flashcards with less work.
 
-### Connect with me:
+- **[vocabsieve-mobile](https://github.com/Cloufish/vocabsieve-mobile)**: an Android audiobook player with a live transcript. Tap a word you don't know and send the sentence to Anki. *(Kotlin)*
+- **[wordwise](https://github.com/Cloufish/wordwise)**: an Anki add-on that fills in word frequency, images, noun gender and pronunciation. *(Python)*
+- **[record-to-fit](https://github.com/Cloufish/record-to-fit)**: an offline-first workout tracker for Android that keeps all data on the phone. *(Flutter)*
+- **[whisperx-transcriber](https://github.com/Cloufish/whisperx-transcriber)**: a Windows app for creating subtitles from audio and video with WhisperX. *(Python, just getting started)*
 
-[<img align="left" alt="cloufish.github.io" width="22px" src="https://raw.githubusercontent.com/iconic/open-iconic/master/svg/globe.svg" />][website]
-[<img align="left" alt="Cloufish | LinkedIn" width="22px" src="https://cdn.jsdelivr.net/npm/simple-icons@v3/icons/linkedin.svg" />][linkedin]
-<br />
+### 🧰 What I work with
 
-### 📕 Latest Blog Posts
+**Infrastructure:** Kubernetes, Flux, Helm, Terraform, Ansible, Proxmox, Docker<br>
+**Observability and security:** Prometheus, Loki, Trivy, SOPS<br>
+**Code:** Python, Kotlin, Dart, Bash
 
-<!-- BLOG-POST-LIST:START -->
-- [Making Rules For IPtables Firewall with UFW](https://cloufish.github.io/blog/posts/Making-Rules-For-IPTables-Firewall-With-UFW/)
-- [How to Take Better Notes?](https://cloufish.github.io/blog/posts/How-To-Take-Better-Notes/)
-- [Blackarch has it&#39;s own official docker image!](https://cloufish.github.io/blog/posts/blackarch-has-its-own-official-image.md/)
-- [Basics of Kubernetes Part 2](https://cloufish.github.io/blog/posts/Kubernetes-Basics-Hands-On-Part-2/)
-- [Security of Docker Containers](https://cloufish.github.io/blog/posts/Security-Of-Docker-Containers/)
-<!-- BLOG-POST-LIST:END -->
+### 📫 Get in touch
 
-➡️ [more blog posts...](https://cloufish.github.io/blog/)
-
----
-
-<details>
-  <summary>:zap: GitHub Stats</summary>
-
-  [![Cloufish's github stats](https://github-readme-stats.vercel.app/api?username=Cloufish&theme=algolia&show_icons=true)](https://github.com/anuraghazra/github-readme-stats)
-
-</details>
-
-[website]: https://cloufish.github.io/
-[blog]: https://cloufish.github.io/blog/
-[linkedin]: https://linkedin.com/in/cloufish
+[LinkedIn](https://linkedin.com/in/cloufish)

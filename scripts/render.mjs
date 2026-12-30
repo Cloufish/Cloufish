@@ -200,12 +200,29 @@ function starCount(ink, repo, x, y) {
   });
   return ink.write('medium', 18, n < 1000 ? String(n) : `${r1(n / 1000)}k`, x - 21, y, 'ink', 'end') + `<path class="accent" stroke-width="1.6" d="M${points.join('L')}Z"/>`;
 }
-const project = ({ repo, fish, made, text }) => (mode) => {
+/** One of the logos in data/app-logos, as large as fits in a square of 62, centered on x and y. */
+function appLogo(file, x, y) {
+  const source = read(`data/app-logos/${file}`);
+  const box = source.match(/viewBox="([^"]+)"/)[1];
+  const [, , w0, h0] = box.split(/[ ,]+/).map(Number);
+  const k = 62 / Math.max(w0, h0);
+  const inside = source
+    .slice(source.indexOf('>', source.indexOf('<svg')) + 1, source.lastIndexOf('</svg>'))
+    .replace(/<title>.*?<\/title>/s, '')
+    .replace(/\bid="([^"]+)"/g, 'id="logo-$1"') // so they can't clash with the letters' ids
+    .replace(/url\(#([^)]+)\)/g, 'url(#logo-$1)')
+    .replace(/>\s+</g, '><')
+    .trim();
+  return `<svg x="${r1(x - (w0 * k) / 2)}" y="${r1(y - (h0 * k) / 2)}" width="${r1(w0 * k)}" height="${r1(h0 * k)}" viewBox="${box}">${inside}</svg>`;
+}
+/** What stands to the left of a project's text: a fish, or the project's own logo. */
+const emblem = ({ fish, logo }, mode) =>
+  logo ? appLogo(logo, mode === 'narrow' ? 48 : 56, 38) : move(0, 8, PORTRAITS[fish](), mode === 'narrow' ? 0.86 : 1);
+const project = ({ repo, made, text, ...look }) => (mode) => {
   const ink = pen();
   const name = repo.split('/')[1];
-  let out = '';
+  let out = emblem(look, mode);
   if (mode === 'narrow') {
-    out += move(0, 8, PORTRAITS[fish](), 0.86);
     out += ink.write('roman', width('roman', 26, name) > 288 ? 24 : 26, name, 112, 38, 'ink');
     out += ink.write('medium', 16, madeOf(made), 112, 61, 'soft');
     out += starCount(ink, repo, NARROW, 61);
@@ -217,7 +234,6 @@ const project = ({ repo, fish, made, text }) => (mode) => {
     return svg({ w: NARROW, h: y - 2, mode, body: out, ink });
   }
   const x = 138;
-  out += move(0, 8, PORTRAITS[fish]());
   out += ink.write('roman', 28, name, x, 36, 'ink');
   out += starCount(ink, repo, WIDE, 34);
   made.forEach((line, i) => (out += ink.write('medium', 16, line, WIDE, 59 + i * 21, 'soft', 'end')));
@@ -234,8 +250,9 @@ const project = ({ repo, fish, made, text }) => (mode) => {
 function tool(ink, name, x, y) {
   const logo = logos[name];
   const k = logo && Math.round((23 / logo.size) * 1e4) / 1e4;
+  const [left, top] = logo?.at || [0, 0]; // where the drawing starts, if not at 0 0
   return (
-    (logo ? `<path class="ink" fill-rule="evenodd" transform="translate(${r1(x)} ${r1(y - 17)}) scale(${k})" d="${logo.d}"/>` : '') +
+    (logo ? `<path class="ink" fill-rule="evenodd" transform="translate(${r1(x - left * k)} ${r1(y - 17 - top * k)}) scale(${k})" d="${logo.d}"/>` : '') +
     ink.write('sans', 18, name, x + (logo ? 34 : 0), y, 'text')
   );
 }
@@ -253,15 +270,25 @@ function tools(mode) {
     }
     return svg({ w: NARROW, h: y - 38, mode, body: out, ink });
   }
-  // Columns of four, so the three groups end at the same height.
+  // Columns of four, each as wide as its longest name. The space left over goes between the groups.
   const ROWS = 4;
+  const groups = cfg.tools.groups.map(({ name, items }) => {
+    const columns = Array.from({ length: Math.ceil(items.length / ROWS) }, (_, i) => items.slice(i * ROWS, (i + 1) * ROWS));
+    const widths = columns.map((column) => 34 + Math.max(...column.map((item) => width('sans', 18, item))));
+    const w = Math.max(width('roman', 22, name), widths.reduce((a, b) => a + b + 34));
+    return { name, columns, widths, w };
+  });
+  const gap = Math.min(90, (WIDE - groups.reduce((sum, g) => sum + g.w, 0)) / (groups.length - 1));
   let x = 0, deep = 0;
-  for (const { name, items } of cfg.tools.groups) {
-    const columns = Math.ceil(items.length / ROWS);
+  for (const { name, columns, widths, w } of groups) {
     out += ink.write('roman', 22, name, x, 24, 'ink');
-    items.forEach((item, i) => (out += tool(ink, item, x + Math.floor(i / ROWS) * 160, 62 + (i % ROWS) * STEP)));
-    deep = Math.max(deep, Math.min(items.length, ROWS));
-    x += Math.max(columns * 160, width('roman', 22, name)) + 60;
+    let left = x;
+    columns.forEach((column, i) => {
+      column.forEach((item, j) => (out += tool(ink, item, left, 62 + j * STEP)));
+      left += widths[i] + 34;
+      deep = Math.max(deep, column.length);
+    });
+    x += w + gap;
   }
   return svg({ w: WIDE, h: 62 + (deep - 1) * STEP + 14, mode, body: out, ink });
 }

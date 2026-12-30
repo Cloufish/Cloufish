@@ -61,9 +61,6 @@ function draw({ from = 8, to = 70, half = 13, front = 0.7, neck = 2.6, tail = 'f
   );
 }
 
-/** A small one, for the end of the page. */
-export const little = () => `<g transform="translate(24 11) scale(.54)">${draw({ from: 8, to: 66, half: 13, tail: 'fan', fin: 'low', marks: 'line', eye: 4.4 })}</g>`;
-
 // ---------- the projects' fish, 112 × 72 ----------
 const swimmer = (options, x = 8, y = 12, s = 1.02) => `<g transform="translate(${x} ${y}) scale(${s})">${draw(options)}</g>`;
 

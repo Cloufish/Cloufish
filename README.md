@@ -28,7 +28,7 @@
 <!-- BLOG-POST-LIST:END -->
 
 <p align="center">
-  <picture><source media="(max-width: 600px)" srcset="assets/goodbye-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/goodbye-dark.svg"><img src="assets/goodbye-light.svg" alt="See you soon, in German, French and Polish." width="100%"></picture>
+  <picture><source media="(max-width: 600px)" srcset="assets/goodbye-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/goodbye-dark.svg"><img src="assets/goodbye-light.svg" alt="The orange clownfish from my avatar says: see you soon, in German, French and Polish." width="100%"></picture>
   <br>
   <a href="https://blog.cloufish.xyz"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-blog-dark.svg"><img src="assets/link-blog-light.svg" alt="Read the blog" height="38"></picture></a>
   <a href="https://linkedin.com/in/cloufish"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-1-dark.svg"><img src="assets/link-1-light.svg" alt="LinkedIn" height="38"></picture></a>

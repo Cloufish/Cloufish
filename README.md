@@ -17,6 +17,13 @@ I'm learning German and French, mostly by listening, so two of these are about g
 - **[record-to-fit](https://github.com/Cloufish/record-to-fit)**: an offline-first workout tracker for Android that keeps all data on the phone. *(Flutter)*
 - **[whisperx-transcriber](https://github.com/Cloufish/whisperx-transcriber)**: a Windows app for creating subtitles from audio and video with WhisperX. *(Python, just getting started)*
 
+### ✍️ Latest blog posts
+
+<!-- BLOG-POST-LIST:START -->
+<!-- BLOG-POST-LIST:END -->
+
+➡️ [Read the blog](https://blog.cloufish.xyz)
+
 ### 🧰 What I work with
 
 **Infrastructure:** Kubernetes, Flux, Helm, Terraform, Ansible, Proxmox, Docker<br>

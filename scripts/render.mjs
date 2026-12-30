@@ -7,7 +7,7 @@
 import { mkdirSync, readFileSync, readdirSync, unlinkSync, writeFileSync } from 'node:fs';
 import { esc, pen, r1, width, wrap } from './type.mjs';
 import { MOUTH, TAIL_PIVOT, cloudfish, puff } from './cloud.mjs';
-import { PORTRAITS, little } from './fish.mjs';
+import { PORTRAITS } from './fish.mjs';
 
 const at = (p) => new URL(`../${p}`, import.meta.url);
 const read = (p) => readFileSync(at(p), 'utf8');
@@ -27,8 +27,7 @@ const paint = (c) =>
   `.ink{fill:${c.ink}}.text{fill:${c.text}}.soft{fill:${c.soft}}.link{fill:${c.koiDeep}}` +
   `.cloud,.line,.body,.fin,.white{stroke:${c.ink}}.hatch{stroke:${c.ink}}.rule{stroke:${c.rule}}` +
   `.body{fill:${c.body}}.fin{fill:${c.fin}}.white{fill:${c.page}}.paper{stroke:${c.page}}` +
-  `.accent{stroke:${c.koi}}.koi{fill:${c.koi}}.chip{stroke:${c.rule}}` +
-  `.orange .body,.orange .fin{fill:${c.koi}}`;
+  `.accent{stroke:${c.koi}}.koi{fill:${c.koi}}.chip{stroke:${c.rule}}`;
 const SHARED =
   '.cloud,.line,.hatch,.accent,.paper,.rule,.chip{fill:none;stroke-linecap:round;stroke-linejoin:round}.body,.fin,.white{stroke-linejoin:round}' +
   '.hatch{opacity:.75}';
@@ -200,24 +199,24 @@ function starCount(ink, repo, x, y) {
   });
   return ink.write('medium', 18, n < 1000 ? String(n) : `${r1(n / 1000)}k`, x - 21, y, 'ink', 'end') + `<path class="accent" stroke-width="1.6" d="M${points.join('L')}Z"/>`;
 }
-/** One of the logos in data/app-logos, as large as fits in a square of 62, centered on x and y. */
-function appLogo(file, x, y) {
-  const source = read(`data/app-logos/${file}`);
+/** A picture from the data folder, as large as fits in a square of `size`, centered on x and y. */
+function picturePart(file, x, y, size) {
+  const source = read(`data/${file}`);
   const box = source.match(/viewBox="([^"]+)"/)[1];
   const [, , w0, h0] = box.split(/[ ,]+/).map(Number);
-  const k = 62 / Math.max(w0, h0);
+  const k = size / Math.max(w0, h0);
   const inside = source
     .slice(source.indexOf('>', source.indexOf('<svg')) + 1, source.lastIndexOf('</svg>'))
     .replace(/<title>.*?<\/title>/s, '')
-    .replace(/\bid="([^"]+)"/g, 'id="logo-$1"') // so they can't clash with the letters' ids
-    .replace(/url\(#([^)]+)\)/g, 'url(#logo-$1)')
+    .replace(/\bid="([^"]+)"/g, 'id="part-$1"') // so they can't clash with the letters' ids
+    .replace(/url\(#([^)]+)\)/g, 'url(#part-$1)')
     .replace(/>\s+</g, '><')
     .trim();
   return `<svg x="${r1(x - (w0 * k) / 2)}" y="${r1(y - (h0 * k) / 2)}" width="${r1(w0 * k)}" height="${r1(h0 * k)}" viewBox="${box}">${inside}</svg>`;
 }
 /** What stands to the left of a project's text: a fish, or the project's own logo. */
 const emblem = ({ fish, logo }, mode) =>
-  logo ? appLogo(logo, mode === 'narrow' ? 48 : 56, 38) : move(0, 8, PORTRAITS[fish](), mode === 'narrow' ? 0.86 : 1);
+  logo ? picturePart(`app-logos/${logo}`, mode === 'narrow' ? 48 : 56, 38, 62) : move(0, 8, PORTRAITS[fish](), mode === 'narrow' ? 0.86 : 1);
 /** Small greyed-out labels in a row, from x to the right, with their text standing on y. */
 function pills(ink, tags, x, y) {
   let out = '';
@@ -324,8 +323,8 @@ function goodbye(mode) {
   const ink = pen();
   const W = mode === 'narrow' ? NARROW : WIDE;
   const size = mode === 'narrow' ? 23 : 26;
-  const out = move(W / 2 - 40, 18, `<g class="orange">${little()}</g>`) + ink.write('italic', size, cfg.goodbye.text, W / 2, 96, 'ink', 'middle');
-  return svg({ w: W, h: 118, mode, body: out, ink });
+  const out = picturePart(cfg.goodbye.fish, W / 2, 62, 104) + ink.write('italic', size, cfg.goodbye.text, W / 2, 134, 'ink', 'middle');
+  return svg({ w: W, h: 156, mode, body: out, ink });
 }
 
 // ---------- README ----------

@@ -218,15 +218,30 @@ function appLogo(file, x, y) {
 /** What stands to the left of a project's text: a fish, or the project's own logo. */
 const emblem = ({ fish, logo }, mode) =>
   logo ? appLogo(logo, mode === 'narrow' ? 48 : 56, 38) : move(0, 8, PORTRAITS[fish](), mode === 'narrow' ? 0.86 : 1);
-const project = ({ repo, made, text, ...look }) => (mode) => {
+/** Small greyed-out labels in a row, from x to the right, with their text standing on y. */
+function pills(ink, tags, x, y) {
+  let out = '';
+  for (const tag of tags) {
+    const w = width('medium', 14.5, tag) + 20;
+    out += `<rect class="chip" stroke-width="1.3" x="${r1(x)}" y="${r1(y - 16)}" width="${r1(w)}" height="22.5" rx="11.25"/>${ink.write('medium', 14.5, tag, x + 10, y, 'soft')}`;
+    x += w + 6;
+  }
+  return out;
+}
+const project = ({ repo, tags = [], made, text, ...look }) => (mode) => {
   const ink = pen();
   const name = repo.split('/')[1];
-  let out = emblem(look, mode);
+  let out = '';
   if (mode === 'narrow') {
-    out += ink.write('roman', width('roman', 26, name) > 288 ? 24 : 26, name, 112, 38, 'ink');
-    out += ink.write('medium', 16, madeOf(made), 112, 61, 'soft');
-    out += starCount(ink, repo, NARROW, 61);
-    let y = 96;
+    // A phone has no room beside the name, so the tags get a line of their own.
+    const down = tags.length ? 22 : 0;
+    const up = tags.length ? 5 : 0;
+    out += move(0, down / 2, emblem(look, mode));
+    out += ink.write('roman', width('roman', 26, name) > 288 ? 24 : 26, name, 112, 38 - up, 'ink');
+    out += ink.write('medium', 16, madeOf(made), 112, 61 - up, 'soft');
+    out += starCount(ink, repo, NARROW, 61 - up);
+    out += pills(ink, tags, 112, 83);
+    let y = 96 + down;
     for (const line of wrap('sans', 17, text, 396)) {
       out += ink.write('sans', 17, line, 0, y, 'text');
       y += 22;
@@ -234,7 +249,9 @@ const project = ({ repo, made, text, ...look }) => (mode) => {
     return svg({ w: NARROW, h: y - 2, mode, body: out, ink });
   }
   const x = 138;
+  out += emblem(look, mode);
   out += ink.write('roman', 28, name, x, 36, 'ink');
+  out += pills(ink, tags, x + width('roman', 28, name) + 14, 34);
   out += starCount(ink, repo, WIDE, 34);
   made.forEach((line, i) => (out += ink.write('medium', 16, line, WIDE, 59 + i * 21, 'soft', 'end')));
   let y = 61;
@@ -314,7 +331,7 @@ function goodbye(mode) {
 // ---------- README ----------
 const list = (items) => new Intl.ListFormat('en-GB').format(items);
 const show = (section) => section.projects.map((p) =>
-  picture(p.repo.split('/')[1], `${p.repo.split('/')[1]} (${madeOf(p.made)}${starText(p.repo)}): ${p.text}`, project(p), `https://github.com/${p.repo}`));
+  picture(p.repo.split('/')[1], `${[p.repo.split('/')[1], ...(p.tags || [])].join(', ')} (${madeOf(p.made)}${starText(p.repo)}): ${p.text}`, project(p), `https://github.com/${p.repo}`));
 const block = (...parts) => `<p>\n${parts.flat().join('\n')}\n</p>`;
 
 

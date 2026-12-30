@@ -15,7 +15,7 @@ I'm learning German and French, mostly by listening, so two of these are about g
 - **[vocabsieve-mobile](https://github.com/Cloufish/vocabsieve-mobile)**: an Android audiobook player with a live transcript. Tap a word you don't know and send the sentence to Anki. *(Kotlin)*
 - **[wordwise](https://github.com/Cloufish/wordwise)**: an Anki add-on that fills in word frequency, images, noun gender and pronunciation. *(Python)*
 - **[record-to-fit](https://github.com/Cloufish/record-to-fit)**: an offline-first workout tracker for Android that keeps all data on the phone. *(Flutter)*
-- **[whisperx-transcriber](https://github.com/Cloufish/whisperx-transcriber)**: a Windows app for creating subtitles from audio and video with WhisperX. *(Python, just getting started)*
+- **[sottovoce](https://github.com/Cloufish/sottovoce)**: a Windows app for creating subtitles from audio and video with WhisperX. *(Python, just getting started)*
 
 ### ✍️ Latest blog posts
 

@@ -1,4 +1,4 @@
-// The fish: one drawing function, and a portrait for each project. They all swim left.
+// The fish: one drawing function, and a portrait for each homelab project. They all swim left.
 import { r1 } from './type.mjs';
 
 const MID = 24;
@@ -15,13 +15,10 @@ const smooth = (pts) => {
 const TAILS = {
   fork: (x, w, s) => `M${x} ${MID - w}Q${x + 7 * s} ${MID - 5} ${x + 18 * s} ${MID - 13 * s}Q${x + 11 * s} ${MID} ${x + 18 * s} ${MID + 13 * s}Q${x + 7 * s} ${MID + 5} ${x} ${MID + w}Z`,
   fan: (x, w, s) => `M${x} ${MID - w}L${x + 13 * s} ${MID - 11 * s}Q${x + 19 * s} ${MID} ${x + 13 * s} ${MID + 11 * s}L${x} ${MID + w}Z`,
-  moon: (x, w, s) => `M${x} ${MID - w}Q${x + 6 * s} ${MID - 7} ${x + 14 * s} ${MID - 16 * s}Q${x + 5 * s} ${MID} ${x + 14 * s} ${MID + 16 * s}Q${x + 6 * s} ${MID + 7} ${x} ${MID + w}Z`,
-  square: (x, w, s) => `M${x} ${MID - w}L${x + 15 * s} ${MID - 9 * s}L${x + 12 * s} ${MID}L${x + 15 * s} ${MID + 9 * s}L${x} ${MID + w}Z`,
-  veil: (x, w, s) => `M${x} ${MID - w}Q${x + 10 * s} ${MID - 12} ${x + 21 * s} ${MID - 9 * s}Q${x + 14 * s} ${MID - 3} ${x + 19 * s} ${MID + 4}Q${x + 12 * s} ${MID + 5} ${x + 16 * s} ${MID + 13 * s}Q${x + 6 * s} ${MID + 9} ${x} ${MID + w}Z`,
 };
 
 /** A fish from numbers: length, half height, where it is deepest, tail, fins and markings. */
-function draw({ from = 8, to = 70, half = 13, front = 0.7, neck = 2.6, tail = 'fork', tailSize = 1, fin = 'sail', marks = 'stripes', eye = 2.6 }) {
+function draw({ from = 8, to = 70, half = 13, front = 0.7, neck = 2.6, tail = 'fork', tailSize = 1, fin = 'sail', marks = 'scales', eye = 2.6 }) {
   const long = to - from;
   const h = (x) => {
     const t = Math.min(1, Math.max(0, (x - from) / long));
@@ -36,9 +33,6 @@ function draw({ from = 8, to = 70, half = 13, front = 0.7, neck = 2.6, tail = 'f
   const low = (t, down = 0) => `${r1(at(t))} ${r1(MID + h(at(t)) + down)}`;
   const dorsal = {
     sail: `M${top(0.28)}Q${top(0.36, 7)} ${top(0.52, 8)}Q${top(0.52, 3)} ${top(0.66)}`,
-    long: `M${top(0.2)}Q${top(0.3, 4.5)} ${top(0.5, 4.5)}T${top(0.86, 2)}L${top(0.88)}`,
-    spines: [0.24, 0.33, 0.42, 0.51, 0.6].map((t, i) => `M${top(t)}L${top(t + 0.055, 7 - i * 0.7)}L${top(t + 0.09)}`).join(''),
-    pair: `M${top(0.26)}Q${top(0.32, 6)} ${top(0.42, 6)}L${top(0.44)}M${top(0.58)}Q${top(0.64, 4)} ${top(0.73, 4)}L${top(0.74)}`,
     low: `M${top(0.46)}Q${top(0.54, 5)} ${top(0.66, 4)}L${top(0.68)}`,
   }[fin];
   const under = `M${low(0.56)}Q${low(0.62, 5)} ${low(0.74, 5)}L${low(0.75)}`;
@@ -52,8 +46,6 @@ function draw({ from = 8, to = 70, half = 13, front = 0.7, neck = 2.6, tail = 'f
     if (inside.at(-1) - start > 4) shade += `M${r1(start)} ${r1(MID + y * half)}H${r1(inside.at(-1) - 0.5)}`;
   }
   let pattern = '';
-  if (marks === 'stripes') for (const t of [0.42, 0.52, 0.62, 0.72]) pattern += line(`M${r1(at(t))} ${r1(MID - h(at(t)) + 1)}q-2.2 ${r1(h(at(t)) * 0.6)} 0 ${r1(h(at(t)) * 1.1)}`, 1.9);
-  if (marks === 'spots') for (const [t, v] of [[0.4, -0.5], [0.5, -0.12], [0.55, -0.62], [0.64, -0.28], [0.74, -0.5], [0.42, 0.08], [0.8, -0.05]]) pattern += `<circle class="ink" cx="${r1(at(t))}" cy="${r1(MID + v * h(at(t)))}" r="1.35"/>`;
   if (marks === 'scales') for (const [t, v] of [[0.4, -0.45], [0.4, 0.02], [0.49, -0.7], [0.49, -0.22], [0.58, -0.46], [0.58, 0.02], [0.67, -0.6], [0.67, -0.2], [0.76, -0.35]]) pattern += line(`M${r1(at(t))} ${r1(MID + v * h(at(t)) - 2.4)}q3.4 2.4 0 4.8`, 1);
   if (marks === 'band') pattern += `<path class="ink" d="M${r1(at(0.4))} ${r1(MID - h(at(0.4)) + 0.4)}L${r1(at(0.52))} ${r1(MID - h(at(0.52)) + 0.4)}Q${r1(at(0.5))} ${MID} ${r1(at(0.52))} ${r1(MID + h(at(0.52)) - 0.4)}L${r1(at(0.4))} ${r1(MID + h(at(0.4)) - 0.4)}Q${r1(at(0.37))} ${MID} ${r1(at(0.4))} ${r1(MID - h(at(0.4)) + 0.4)}Z"/>`;
   if (marks === 'line') pattern += line(`M${r1(at(0.34))} ${MID - 2}Q${r1(at(0.6))} ${MID - 4.5} ${r1(at(1))} ${MID}`, 1.8);
@@ -99,16 +91,4 @@ export const PORTRAITS = {
     return line(`M34 36H90`, 2.4) + line(ribs, 1.7) + '<path class="body" stroke-width="1.5" d="M35 22.6Q15 23.4 8 37.4L18 38.6 11.6 42.6Q22 50 35 49.4Q30.6 36 35 22.6Z"/>' +
       line('M20 30l5 5M25 30l-5 5', 1.8, 'accent') + `<path class="fin" stroke-width="1.4" d="M88 36L103 23Q98 36 103 49Z"/>` + line('M91 36h7M94 33l6-5M94 39l6 5', 1);
   },
-  /** Listening. */
-  headphones: () => swimmer({ from: 8, to: 70, half: 14.5, front: 0.6, tail: 'fork', fin: 'low', marks: 'scales', eye: 2.9 }, 8, 13) +
-    line('M34.5 36C30.4 14 46 8 47.6 31', 3, 'accent') + '<rect class="koi" x="29.4" y="31.6" width="11.6" height="15.4" rx="5"/>' + line('M33 35.4v7.6M36.8 35.4v7.6', 1.1, 'paper'),
-  /** Has read a lot. */
-  glasses: () => swimmer({ from: 8, to: 70, half: 14, front: 0.6, tail: 'veil', fin: 'long', marks: 'spots', eye: 2.8 }, 8, 12) +
-    '<circle class="accent" stroke-width="2.4" cx="27" cy="33.4" r="7.6"/>' + line('M34.4 31.6L44 28.4M19.6 32Q16.6 29.4 14.4 31.4', 2.4, 'accent'),
-  /** Mid-set. */
-  barbell: () => swimmer({ from: 8, to: 70, half: 13.5, front: 0.64, tail: 'moon', fin: 'low', marks: 'stripes' }, 8, 20) +
-    line('M8 17H98', 2.6, 'accent') + '<path class="koi" d="M16 5h5.4v24h-5.4zM23 9h4v16h-4zM84.600 5h5.4v24h-5.4zM79 9h4v16h-4z"/>' + line('M44 30L47 19M56 30L55 19', 2),
-  /** Under its breath, with subtitles. */
-  whisper: () => swimmer({ from: 14, to: 70, half: 11.5, front: 0.64, tail: 'fan', fin: 'pair', marks: 'line' }, 20, 4, 0.96) +
-    line('M27 24.6q-4.4 2.4-4.4 5.4M22.400 21q-7 3.6-7 9', 1.7, 'accent') + '<rect class="koi" x="14" y="52" width="84" height="15.4" rx="2.4"/>' + line('M21 57.2h24M49 57.2h42M31 62.2h30M65 62.2h16', 2, 'paper'),
 };

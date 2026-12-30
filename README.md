@@ -21,7 +21,7 @@
 
 <p>
   <picture><source media="(max-width: 600px)" srcset="assets/tackle-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/tackle-dark.svg"><img src="assets/tackle-light.svg" alt="Tackle box. What I work with." width="100%"></picture>
-  <picture><source media="(max-width: 600px)" srcset="assets/tools-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/tools-dark.svg"><img src="assets/tools-light.svg" alt="Infrastructure: Kubernetes, Flux, Helm, Terraform, Ansible, Proxmox and Docker. Observability and security: Prometheus, Loki, Trivy and SOPS. Code: Python, Kotlin, Dart and Bash." width="100%"></picture>
+  <picture><source media="(max-width: 600px)" srcset="assets/tools-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/tools-dark.svg"><img src="assets/tools-light.svg" alt="Infrastructure: Kubernetes, Flux, Helm, Terraform, Ansible, Proxmox and Docker. Observability and security: Prometheus, Grafana, Loki, Trivy, SOPS and OAuth2-Proxy. Code: Python, Kotlin, Dart and Bash." width="100%"></picture>
 </p>
 
 <!-- BLOG-POST-LIST:START -->

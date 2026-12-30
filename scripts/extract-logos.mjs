@@ -4,7 +4,7 @@
 //     npm install simple-icons
 //     node scripts/extract-logos.mjs
 //
-// Simple Icons has no Loki and no SOPS. Those two were added by hand; see data/LOGOS.txt.
+// Simple Icons has no Loki, SOPS or OAuth2-Proxy. Those were added by hand; see data/LOGOS.txt.
 import { readFileSync, writeFileSync } from 'node:fs';
 import * as icons from 'simple-icons';
 

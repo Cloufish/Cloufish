@@ -19,10 +19,10 @@
     "title": "Apps I made to help me (and other people) with non-IT hobbies",
     "text": "I’m learning foreign languages, mostly with the immersion method, so two of these are about getting better Anki flashcards with less work.",
     "projects": [
-      { "repo": "Cloufish/vocabsieve-mobile", "fish": "headphones", "made": ["Kotlin", "for Android"], "text": "An audiobook player with a live transcript. Tap a word you don’t know and send the sentence to Anki." },
-      { "repo": "Cloufish/wordwise", "fish": "glasses", "made": ["Python", "for Anki"], "text": "An add-on for Anki that fills in word frequency, images, noun gender and pronunciation." },
-      { "repo": "Cloufish/record-to-fit", "fish": "barbell", "made": ["Flutter", "for Android"], "text": "An offline-first workout tracker that keeps all data on the phone." },
-      { "repo": "Cloufish/sottovoce", "fish": "whisper", "made": ["Python", "for Windows"], "text": "Creates subtitles from audio and video on your own graphics card. Just getting started." }
+      { "repo": "Cloufish/vocabsieve-mobile", "logo": "vocabsieve-mobile.svg", "made": ["Kotlin", "for Android"], "text": "An audiobook player with a live transcript. Tap a word you don’t know and send the sentence to Anki." },
+      { "repo": "Cloufish/wordwise", "logo": "wordwise.svg", "made": ["Python", "for Anki"], "text": "An add-on for Anki that fills in word frequency, images, noun gender and pronunciation." },
+      { "repo": "Cloufish/record-to-fit", "logo": "record-to-fit.svg", "made": ["Flutter", "for Android"], "text": "An offline-first workout tracker that keeps all data on the phone." },
+      { "repo": "Cloufish/sottovoce", "logo": "sottovoce.svg", "made": ["Python", "for Windows"], "text": "Creates subtitles from audio and video on your own graphics card. Just getting started." }
     ]
   },
   "tools": {
@@ -30,7 +30,7 @@
     "text": "What I work with.",
     "groups": [
       { "name": "Infrastructure", "items": ["Kubernetes", "Flux", "Helm", "Terraform", "Ansible", "Proxmox", "Docker"] },
-      { "name": "Observability and security", "items": ["Prometheus", "Loki", "Trivy", "SOPS"] },
+      { "name": "Observability and security", "items": ["Prometheus", "Grafana", "Loki", "Trivy", "SOPS", "OAuth2-Proxy"] },
       { "name": "Code", "items": ["Python", "Kotlin", "Dart", "Bash"] }
     ]
   },

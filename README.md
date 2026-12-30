@@ -1,35 +1,35 @@
-# Hi, I'm Bartholomew, aka Cloufish 👋
+<!-- Made by scripts/render.mjs from data/config.json. Edit the config, not this file. -->
 
-I'm into DevOps and DevSecOps, and most of what I learn ends up running in my homelab: a Kubernetes cluster that I build and manage from Git. I self-host the apps I rely on, and when I can't find a tool that fits, I write my own with Claude Code.
+<p>
+  <a href="https://github.com/Cloufish/k8s-home-ops"><picture><source media="(max-width: 600px)" srcset="assets/hero-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg"><img src="assets/hero-light.svg" alt="Cloufish. Servers at home, with a line to the cloud. I’m Bartholomew. I’m into DevOps and linguistics, and most of what I learn ends up in my homelab or in an app. The drawing: someone sits on a server rack with a fishing rod. The line is an orange network cable, and a cloud shaped like a fish has taken it." width="100%"></picture></a>
+</p>
 
-### 🔧 Homelab
+<p>
+  <picture><source media="(max-width: 600px)" srcset="assets/homelab-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/homelab-dark.svg"><img src="assets/homelab-light.svg" alt="The homelab. A Kubernetes cluster that I build and manage from Git." width="100%"></picture>
+  <a href="https://github.com/Cloufish/k8s-home-ops"><picture><source media="(max-width: 600px)" srcset="assets/k8s-home-ops-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/k8s-home-ops-dark.svg"><img src="assets/k8s-home-ops-light.svg" alt="k8s-home-ops (Kubernetes, Flux, Helm, 1 star): Everything running on my cluster, deployed with Flux: storage, databases, monitoring and SOPS-encrypted secrets." width="100%"></picture></a>
+  <a href="https://github.com/Cloufish/infrastructure-repo"><picture><source media="(max-width: 600px)" srcset="assets/infrastructure-repo-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/infrastructure-repo-dark.svg"><img src="assets/infrastructure-repo-light.svg" alt="infrastructure-repo (Terraform, Ansible, 0 stars): The layer underneath. Terraform describes the Proxmox VMs, and Ansible turns them into a cluster with three control planes behind HAProxy." width="100%"></picture></a>
+  <a href="https://github.com/Cloufish/ansible-k8s-the-hard-way"><picture><source media="(max-width: 600px)" srcset="assets/ansible-k8s-the-hard-way-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/ansible-k8s-the-hard-way-dark.svg"><img src="assets/ansible-k8s-the-hard-way-light.svg" alt="ansible-k8s-the-hard-way (Ansible, 1 star): Kubernetes The Hard Way, written as Ansible playbooks." width="100%"></picture></a>
+</p>
 
-- **[k8s-home-ops](https://github.com/Cloufish/k8s-home-ops)**: everything running on my cluster, deployed with Flux. It covers storage, databases, monitoring and SOPS-encrypted secrets.
-- **[infrastructure-repo](https://github.com/Cloufish/infrastructure-repo)**: the layer underneath. Terraform describes the Proxmox VMs, and Ansible turns them into a cluster with three control planes behind HAProxy.
-- **[ansible-k8s-the-hard-way](https://github.com/Cloufish/ansible-k8s-the-hard-way)**: Kubernetes The Hard Way, written as Ansible playbooks.
+<p>
+  <picture><source media="(max-width: 600px)" srcset="assets/apps-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/apps-dark.svg"><img src="assets/apps-light.svg" alt="Apps I made to help me (and other people) with non-IT hobbies. I’m learning foreign languages, mostly with the immersion method, so two of these are about getting better Anki flashcards with less work." width="100%"></picture>
+  <a href="https://github.com/Cloufish/vocabsieve-mobile"><picture><source media="(max-width: 600px)" srcset="assets/vocabsieve-mobile-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/vocabsieve-mobile-dark.svg"><img src="assets/vocabsieve-mobile-light.svg" alt="vocabsieve-mobile (Kotlin for Android, 0 stars): An audiobook player with a live transcript. Tap a word you don’t know and send the sentence to Anki." width="100%"></picture></a>
+  <a href="https://github.com/Cloufish/wordwise"><picture><source media="(max-width: 600px)" srcset="assets/wordwise-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/wordwise-dark.svg"><img src="assets/wordwise-light.svg" alt="wordwise (Python for Anki, 0 stars): An add-on for Anki that fills in word frequency, images, noun gender and pronunciation." width="100%"></picture></a>
+  <a href="https://github.com/Cloufish/record-to-fit"><picture><source media="(max-width: 600px)" srcset="assets/record-to-fit-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/record-to-fit-dark.svg"><img src="assets/record-to-fit-light.svg" alt="record-to-fit (Flutter for Android, 0 stars): An offline-first workout tracker that keeps all data on the phone." width="100%"></picture></a>
+  <a href="https://github.com/Cloufish/sottovoce"><picture><source media="(max-width: 600px)" srcset="assets/sottovoce-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/sottovoce-dark.svg"><img src="assets/sottovoce-light.svg" alt="sottovoce (Python for Windows, 0 stars): Creates subtitles from audio and video on your own graphics card. Just getting started." width="100%"></picture></a>
+</p>
 
-### 📱 Apps I build for myself
-
-I'm learning German and French, mostly by listening, so two of these are about getting better Anki flashcards with less work.
-
-- **[vocabsieve-mobile](https://github.com/Cloufish/vocabsieve-mobile)**: an Android audiobook player with a live transcript. Tap a word you don't know and send the sentence to Anki. *(Kotlin)*
-- **[wordwise](https://github.com/Cloufish/wordwise)**: an Anki add-on that fills in word frequency, images, noun gender and pronunciation. *(Python)*
-- **[record-to-fit](https://github.com/Cloufish/record-to-fit)**: an offline-first workout tracker for Android that keeps all data on the phone. *(Flutter)*
-- **[sottovoce](https://github.com/Cloufish/sottovoce)**: a Windows app for creating subtitles from audio and video with WhisperX. *(Python, just getting started)*
-
-### ✍️ Latest blog posts
+<p>
+  <picture><source media="(max-width: 600px)" srcset="assets/tackle-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/tackle-dark.svg"><img src="assets/tackle-light.svg" alt="Tackle box. What I work with." width="100%"></picture>
+  <picture><source media="(max-width: 600px)" srcset="assets/tools-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/tools-dark.svg"><img src="assets/tools-light.svg" alt="Infrastructure: Kubernetes, Flux, Helm, Terraform, Ansible, Proxmox and Docker. Observability and security: Prometheus, Loki, Trivy and SOPS. Code: Python, Kotlin, Dart and Bash." width="100%"></picture>
+</p>
 
 <!-- BLOG-POST-LIST:START -->
 <!-- BLOG-POST-LIST:END -->
 
-➡️ [Read the blog](https://blog.cloufish.xyz)
-
-### 🧰 What I work with
-
-**Infrastructure:** Kubernetes, Flux, Helm, Terraform, Ansible, Proxmox, Docker<br>
-**Observability and security:** Prometheus, Loki, Trivy, SOPS<br>
-**Code:** Python, Kotlin, Dart, Bash
-
-### 📫 Get in touch
-
-[LinkedIn](https://linkedin.com/in/cloufish)
+<p align="center">
+  <picture><source media="(max-width: 600px)" srcset="assets/goodbye-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/goodbye-dark.svg"><img src="assets/goodbye-light.svg" alt="See you soon, in German, French and Polish." width="100%"></picture>
+  <br>
+  <a href="https://blog.cloufish.xyz"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-blog-dark.svg"><img src="assets/link-blog-light.svg" alt="Read the blog" height="38"></picture></a>
+  <a href="https://linkedin.com/in/cloufish"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-1-dark.svg"><img src="assets/link-1-light.svg" alt="LinkedIn" height="38"></picture></a>
+</p>

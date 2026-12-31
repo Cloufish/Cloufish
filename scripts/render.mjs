@@ -330,7 +330,7 @@ function goodbye(mode) {
 // ---------- README ----------
 const list = (items) => new Intl.ListFormat('en-GB').format(items);
 const show = (section) => section.projects.map((p) =>
-  picture(p.repo.split('/')[1], `${[p.repo.split('/')[1], ...(p.tags || [])].join(', ')} (${madeOf(p.made)}${starText(p.repo)}): ${p.text}`, project(p), `https://github.com/${p.repo}`));
+  picture(p.repo.split('/')[1], `${[p.repo.split('/')[1], ...(p.tags || [])].join(', ')} (${madeOf(p.made)}${starText(p.repo)}): ${p.text}`, project(p), p.private ? undefined : `https://github.com/${p.repo}`)); // a link to a private repo is a 404
 const block = (...parts) => `<p>\n${parts.flat().join('\n')}\n</p>`;
 
 

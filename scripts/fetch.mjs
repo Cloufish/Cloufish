@@ -13,7 +13,8 @@ try {
 } catch { /* first run */ }
 
 const stars = {};
-for (const { repo } of [...cfg.homelab.projects, ...cfg.apps.projects]) {
+for (const { repo, private: hidden } of [...cfg.homelab.projects, ...cfg.apps.projects]) {
+  if (hidden) continue; // GitHub shows nobody its stars
   try {
     const answer = await fetch(`https://api.github.com/repos/${repo}`, { headers });
     if (!answer.ok) throw new Error(`HTTP ${answer.status}`);

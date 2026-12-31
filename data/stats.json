@@ -2,6 +2,7 @@
  "stars": {
   "Cloufish/k8s-home-ops": 1,
   "Cloufish/infrastructure-repo": 1,
+  "Cloufish/docker-nas-home-ops": 0,
   "Cloufish/ansible-k8s-the-hard-way": 1,
   "Cloufish/vocabsieve-mobile": 1,
   "Cloufish/wordwise": 1,
